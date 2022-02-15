@@ -9,6 +9,6 @@ U-laniwaではこれをSecurityClearanceとして取り扱っています。
 | level2 | graduates           | 仮入部         | 20番台 | ユーザー情報を制限付きで閲覧可能、プロジェクト参加可能 | 
 | level3 | temporaryEntrance   | OB・OG         | 30番台 | ユーザー情報をフルで閲覧可能 | 
 | level4 | mainEntrance        | 本入部         | 40番台 | プロジェクト作成可能、仮入部ユーザーの招待可能 |
-| level5 | management          | 運営           | 50番台 | 任意の仮入部を本入部へ昇格させることが可能 |
+| level5 | management          | 運営           | 50番台 | 任意の仮入部ユーザーを本入部ユーザーへ昇格させることが可能 |
 | level6 | systemAdministrator | システム管理者 | 60番台 | 任意のユーザー権限の変更が可能 |
-| level7 | representative      | 代表           | 70番台 | 世代交代、ユーザー削除が可能 | 
+| level7 | representative      | 代表           | 70番台 | 世代交代機能、ユーザー削除が可能 | 
