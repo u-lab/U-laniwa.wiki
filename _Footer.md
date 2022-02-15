@@ -1,0 +1,1 @@
+Copyright (c) 2022 U-laniwa developer
