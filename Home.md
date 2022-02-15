@@ -1,5 +1,9 @@
 # 概要
-U-laniwaのwikiです。
+これはU-laniwaのwikiになります。
+
+公開できる情報のみこちらで管理しており、公開できない情報はU-labNotionにてご覧ください。
+U-labNotionでは原則仮入部生のアクセスができないため、またU-labNotion喪失時を考慮してGitHub Wikisを用いています。
+
 
 # wikiの見方
 
