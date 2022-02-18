@@ -4,6 +4,8 @@ LaravelのControllerを指します。
 
 すべてSingleActionControllerにしています。
 
+静的なページ(プライバシーポリシーなど)はControllerを介さず表示しています。
+
 # ディレクトリ
 機能ごとにディレクトリ分け
 
