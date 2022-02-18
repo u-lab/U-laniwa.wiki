@@ -28,7 +28,7 @@ LaravelのControllerを指します。
 ShowUserOperationAdminController
 ```
 だと
-
+```
 ページ表示＋UserOperationという場所の+Adminディレクトリにあるコントローラー
-
+```
 的な意味をはらんでいます。
