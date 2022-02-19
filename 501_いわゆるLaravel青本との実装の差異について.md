@@ -6,16 +6,16 @@ Laravel青本ではLaravel7ベースです。
 細かい部分は置いておいて直近で影響出るLaravel8~とLaravel7との違いはweb.phpのルーティングの書き方です。
 
 例えばLaravel青本に載っている
-```
+```php
 Route::get('hello', 'HelloController@index');
 ```
 はLaravel7までの書き方で、Laravel8からは
 web.phpの冒頭で
-```
+```php
 use App\Http\Controllers\HelloController;
 ```
 と、このクラス使いますって伝えた上で、該当箇所は
-```
+```php
 Route::get('hello', [HelloController::class,'index']);
 ```
 と書くのが違いです。
@@ -27,7 +27,7 @@ Route::get('hello', [HelloController::class,'index']);
 Laravel青本には1つのコントローラーで複数の処理が行われています。
 
 例
-```
+```php
 class XXXController extends Controller
 {
 public function create(){}
