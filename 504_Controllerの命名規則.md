@@ -26,7 +26,7 @@ LaravelのControllerを指します。
 の5種類の命名規則を設けています。
 
 例
-```
+```php
 ShowUserOperationAdminController
 ```
 だと
