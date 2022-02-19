@@ -17,7 +17,7 @@ dc exec app ./vendor/bin/phpstan analyse
 ```
   Cannot call method forceFill() on mixed.
 ```
-などのエラーレベルのためLevel9は断念しました。
+などと言われてしまい。さすがにLevel9は断念しました。
 
 設定はbackend/phpstan.neonにて記載しています。
 
