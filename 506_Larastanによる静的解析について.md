@@ -7,6 +7,22 @@ U-laniwaではLarastanを導入しています。
 dc exec app ./vendor/bin/phpstan analyse
 ```
 
+## Level
+
+**Level:8**での運用を予定しています。
+
+※当初導入していなかっため、後にlevel=0から上げていきlevel=8までエラー無く使えるようになりました
+
+また、Level9だと
+```
+  Cannot call method forceFill() on mixed.
+```
+などのエラーレベルのためLevel9は断念しました。
+
+設定はbackend/phpstan.neonにて記載しています。
+
+
+
 
 ## 厳格な型検査モードの指定構文
 
