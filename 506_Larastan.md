@@ -15,7 +15,7 @@ Controller,Model,Enumファイルに
 declare(strict_types=1)
 ```
 を設定しています。
-## 関数やメソッドを定義するとき
+## 関数やメソッドを定義するときの型の書き方
 
 ```php
 public function hoge(int $number):array
