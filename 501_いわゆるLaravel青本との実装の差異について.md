@@ -39,7 +39,7 @@ public function update(){}
 となっているのが教科書通りの書き方です。
 
 しかし、U-laniwaでは処理対象が膨大となる可能性や共同開発でのコンフリクトを防ぐため、1つの処理に対して1つのコントローラー(いわゆる SingleActionController)を用いています。
-```
+```php
 class XXXController extends Controller
 {
     public function __invoke()
