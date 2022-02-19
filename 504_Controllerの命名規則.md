@@ -1,9 +1,7 @@
 # Controller
 
-LaravelのControllerを指します。
-
-すべてSingleActionControllerにしています。
-
+LaravelのControllerを指します。  
+すべてSingleActionControllerにしています。  
 静的なページ(プライバシーポリシーなど)はControllerを介さず表示しています。
 
 # ディレクトリ
@@ -12,8 +10,7 @@ LaravelのControllerを指します。
 
 # コントローラー名
 
-※アッパーキャメルケース
-
+※アッパーキャメルケース  
 {機能}+{対象}+{ファイルがあるディレクトリ名}+Controller.php
 
 機能は
