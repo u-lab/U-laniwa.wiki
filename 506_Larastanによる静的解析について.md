@@ -94,10 +94,13 @@ PHPでの実行時に影響を及ぼすわけではないですが、コーデ�
 
 # よくあるエラー
 
+
+## Cannot access property
+例
 ```
 Cannot access property $code on App\Models\UserInviteCode|null.    
 ```
-↓
+↓  
 Modelを呼び出していてる引数の上にPHPDocで何が帰ってくるか明記する
 ```php
 /** @var UserInviteCode */
