@@ -17,6 +17,7 @@ wikiの501より
 
 
 
+
 ## Level
 
 **Level:8**での運用を予定しています。
@@ -91,7 +92,17 @@ hoge(int $number):array
 PHPでの実行時に影響を及ぼすわけではないですが、コーディング時の参照で見やすくなります。
 
 
+# よくあるエラー
 
+```
+Cannot access property $code on App\Models\UserInviteCode|null.    
+```
+↓
+Modelを呼び出していてる引数の上にPHPDocで何が帰ってくるか明記する
+```php
+/** @var UserInviteCode */
+$user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first();
+```
 
 
 
