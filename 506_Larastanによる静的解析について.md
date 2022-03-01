@@ -96,10 +96,10 @@ PHPでの実行時に影響を及ぼすわけではないですが、コーデ�
 
 
 ## Cannot access property
-例
 ```
 Cannot access property $code on App\Models\UserInviteCode|null.    
 ```
+
 ```php
 $user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first();
 ```
@@ -111,6 +111,26 @@ $user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first
 ```
 
 ##  Access to an undefined property
+そんなの知らないんだけどってこと(ツンデレ的な)  
+```
+Access to an undefined property App\Models\UserInfo::$uuFaculty.
+```
+```php
+$userInfo->uuMajor = $uuMajor->name;
+```
+↓  
+呼び出し元($userInfo)を定義している箇所PHPDocを正しく書く  
+```php
+ /** @var UserInfo */
+$userInfos = UserInfo::with('user:id,name,profile_photo_path')->get([
+    'id',
+    'status',
+    'grade',
+    'u_u_major_id',
+]);
+
+```
+
 
 ## Property hoge is not writable.
 ```
@@ -122,13 +142,13 @@ Property App\Models\UserInfo::$uuMajor is not writable.
 $usreInfoを正しくコメント定義していなかったので  
 ↓  
 ```php
-       /** @var UserInfo */
-        $userInfos = UserInfo::with('user:id,name,profile_photo_path')->get([
-            'id',
-            'status',
-            'grade',
-            'u_u_major_id',
-        ]);
+/** @var UserInfo */
+$userInfos = UserInfo::with('user:id,name,profile_photo_path')->get([
+    'id',
+    'status',
+    'grade',
+    'u_u_major_id',
+]);
 ```
 
 ## If condition is always true.
@@ -137,12 +157,16 @@ If condition is always true.
 ```
 進次郎構文ですよってこと。 
 ```php
-            /** @var  UUMajor */
-            $uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+/** @var  UUMajor */
+$uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+if($uuMajor)
+{
 ```
 nullの可能性もあるのでifにしてるんだよってことを示すためにPHPDocを変更  
 ↓
 ```php
-            /** @var  UUMajor|null */
-            $uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+/** @var  UUMajor|null */
+$uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+if($uuMajor)
+{
 ```
