@@ -100,6 +100,9 @@ PHPでの実行時に影響を及ぼすわけではないですが、コーデ�
 ```
 Cannot access property $code on App\Models\UserInviteCode|null.    
 ```
+```php
+$user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first();
+```
 ↓  
 Modelを呼び出していてる引数の上にPHPDocで何が帰ってくるか明記する
 ```php
@@ -107,5 +110,39 @@ Modelを呼び出していてる引数の上にPHPDocで何が帰ってくるか
 $user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first();
 ```
 
+##  Access to an undefined property
 
+## Property hoge is not writable.
+```
+Property App\Models\UserInfo::$uuMajor is not writable.
+```
+```php
+ $userInfo->uuMajor = $uuMajor->name;
+```
+$usreInfoを正しくコメント定義していなかったので  
+↓  
+```php
+       /** @var UserInfo */
+        $userInfos = UserInfo::with('user:id,name,profile_photo_path')->get([
+            'id',
+            'status',
+            'grade',
+            'u_u_major_id',
+        ]);
+```
 
+## If condition is always true.
+```
+If condition is always true.
+```
+進次郎構文ですよってこと。 
+```php
+            /** @var  UUMajor */
+            $uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+```
+nullの可能性もあるのでifにしてるんだよってことを示すためにPHPDocを変更  
+↓
+```php
+            /** @var  UUMajor|null */
+            $uuMajor =  UUMajor::find($userInfo->u_u_major_id);
+```
