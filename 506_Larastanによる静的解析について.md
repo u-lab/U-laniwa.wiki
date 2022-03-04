@@ -182,3 +182,18 @@ $uuMajor =  UUMajor::find($userInfo->u_u_major_id);
 if($uuMajor)
 {
 ```
+
+## Cannot call method label() 
+```
+Cannot call method label() on App\Enums\Prefecture|null.
+```
+
+```php
+$user->birth_area = $userBirthArea->prefecture_code->label() . $userBirthArea->municipality;
+```
+nullかもしれないのにメソッド呼ぶなよ！！ってことなので
+↓
+```php
+$user->birth_area = $userBirthArea->prefecture_code == null ?  "-" : $userBirthArea->prefecture_code->label()  . $userBirthArea->municipality;
+```
+きちんとnullのときの条件分岐をしてあげることでOK
