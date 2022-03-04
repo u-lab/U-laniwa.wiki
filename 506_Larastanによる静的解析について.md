@@ -109,6 +109,18 @@ Modelを呼び出していてる引数の上にPHPDocで何が帰ってくるか
 /** @var UserInviteCode */
 $user_invite_code = UserInviteCode::where('code', $input['invite_code'],)->first();
 ```
+ただこれDB::で取り出したタイプには使えないこともある(テーブルjoinとかしたとき)  
+このときは
+```php
+/**
+* @var mixed $user
+* @property int $id
+* @property int $user_id
+//以下略
+*/
+```
+と明示する必要がある。
+
 
 ##  Access to an undefined property
 そんなの知らないんだけどってこと(ツンデレ的な)  
