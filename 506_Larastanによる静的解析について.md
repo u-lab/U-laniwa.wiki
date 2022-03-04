@@ -187,13 +187,16 @@ if($uuMajor)
 ```
 Cannot call method label() on App\Enums\Prefecture|null.
 ```
-
 ```php
 $user->birth_area = $userBirthArea->prefecture_code->label() . $userBirthArea->municipality;
 ```
-nullかもしれないのにメソッド呼ぶなよ！！ってことなので
+nullかもしれないのにメソッド呼ぶなよ！！ってことなので  
 ↓
 ```php
 $user->birth_area = $userBirthArea->prefecture_code == null ?  "-" : $userBirthArea->prefecture_code->label()  . $userBirthArea->municipality;
 ```
 きちんとnullのときの条件分岐をしてあげることでOK
+## Parameter expects given
+```
+Parameter #1 $columns of method App\Models\Area::first() expects array<int|string, mixed>|string, Closure given.
+```
