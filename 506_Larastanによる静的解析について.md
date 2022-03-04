@@ -196,7 +196,3 @@ nullかもしれないのにメソッド呼ぶなよ！！ってことなので
 $user->birth_area = $userBirthArea->prefecture_code == null ?  "-" : $userBirthArea->prefecture_code->label()  . $userBirthArea->municipality;
 ```
 きちんとnullのときの条件分岐をしてあげることでOK
-## Parameter expects given
-```
-Parameter #1 $columns of method App\Models\Area::first() expects array<int|string, mixed>|string, Closure given.
-```
